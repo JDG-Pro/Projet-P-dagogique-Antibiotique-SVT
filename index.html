@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antibiotiques & Résistance – Première Spé SVT</title>
+  <meta name="description" content="Cours détaillé et quiz interactif sur les antibiotiques et la résistance bactérienne, niveau Première spécialité SVT." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <svg class="logo-icon" viewBox="0 0 64 64" aria-label="Logo cellule" role="img">
+        <defs>
+          <linearGradient id="cellGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fbe9d4"/>
+            <stop offset="100%" stop-color="#e0a87c"/>
+          </linearGradient>
+        </defs>
+        <circle cx="32" cy="32" r="24" fill="url(#cellGradient)" stroke="#c47b4b" stroke-width="2"/>
+        <circle cx="24" cy="26" r="4" fill="#c47b4b" opacity="0.8"/>
+        <circle cx="40" cy="34" r="3" fill="#c47b4b" opacity="0.7"/>
+        <circle cx="36" cy="22" r="2.4" fill="#c47b4b" opacity="0.6"/>
+        <circle cx="26" cy="38" r="2.8" fill="#c47b4b" opacity="0.7"/>
+        <path d="M20 44 C 26 48, 38 48, 44 40" fill="none" stroke="#a35f36" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+      </svg>
+      <div>
+        <h1>Antibiotiques & Résistance</h1>
+        <p style="font-size:0.9rem; opacity:0.8;">
+          Première spécialité SVT – Corps humain et santé
+        </p>
+      </div>
+    </div>
+
+    <nav class="toolbar" aria-label="Navigation principale">
+      <button class="tab-btn active" data-tab="quiz-tab">Quiz 40 questions</button>
+      <button class="tab-btn" data-tab="course-tab">Cours détaillé</button>
+      <button class="tab-btn" data-tab="method-tab">Méthodo & conseils</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="quiz-tab" class="tab-content active">
+      <div class="quiz-main glass-card">
+        <div class="quiz-header">
+          <div>
+            <h2 style="margin-bottom:0.2rem;">Quiz interactif</h2>
+            <p style="font-size:0.9rem; max-width:32rem;">
+              40 questions niveau Première spé SVT pour vérifier ta compréhension des notions clé :
+              bactéries, antibiotiques, mutations, antibiorésistance, antibiogramme, microbiote…
+            </p>
+          </div>
+
+         <div class="size-panel" id="size-selector" aria-label="Choix du nombre de questions">
+  <button class="qty-btn active" data-size="10">10</button>
+  <button class="qty-btn" data-size="20">20</button>
+  <button class="qty-btn" data-size="40">40</button>
+</div>
+        </div>
+
+        <figure style="margin: 0 0 1.5rem 0;">
+          <img
+            src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/613a5ef7a35df75b5cc7adea679724554713d4ba.jpg"
+            alt="Antibiogramme sur boîte de Pétri montrant des zones d'inhibition autour de disques d'antibiotiques"
+            width="800"
+            height="600"
+            loading="lazy"
+            style="border-radius: 1.4rem; max-height: 260px; object-fit: cover; width: 100%;"
+          >
+          <figcaption style="font-size:0.8rem; opacity:0.75; margin-top:0.4rem;">
+            Antibiogramme : chaque disque contient un antibiotique, la taille du halo d’inhibition indique l’efficacité.
+          </figcaption>
+        </figure>
+
+        <div class="progress-bar" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div id="quiz-container">
+          <div class="question-text" id="question-text">Chargement de la première question…</div>
+
+          <ul class="options-list" id="options-list"></ul>
+
+          <div class="feedback" id="feedback" style="display:none;"></div>
+
+          <div style="display:flex; gap:0.8rem; flex-wrap:wrap; margin-top:0.8rem;">
+            <button id="validate-btn" disabled>Valider ma réponse</button>
+            <button id="next-btn" disabled>Question suivante</button>
+          </div>
+        </div>
+      </div>
+
+      <section id="results-section" class="results-main glass-card" style="margin-top:1.5rem; display:none;">
+        <h2>Ton bilan</h2>
+        <p id="results-text"></p>
+        <ul id="results-tips" style="margin-top:0.8rem; margin-left:1.2rem;"></ul>
+        <button id="restart-btn" style="margin-top:1rem;">Recommencer le quiz</button>
+      </section>
+    </section>
+
+    <section id="course-tab" class="tab-content">
+      <article class="course-main glass-card">
+        <h2>Cours – Antibiotiques et résistance bactérienne</h2>
+
+        <section class="course-section">
+          <h3>1. Bactéries, microbes et antibiotiques</h3>
+
+          <div class="course-card">
+            <h4>1.1. Rappels sur les bactéries</h4>
+            <p>
+              Les <span class="highlight">bactéries</span> sont des êtres vivants unicellulaires
+              <span class="highlight">procaryotes</span> (sans noyau) dont l’ADN est libre dans le cytoplasme.
+              Elles possèdent une paroi, une membrane, des ribosomes, mais pas d’organites comme les mitochondries.
+            </p>
+            <p>
+              Certaines bactéries sont <span class="highlight">commensales</span> et utiles
+              (microbiote intestinal, cutané), d’autres sont <span class="highlight">pathogènes</span>
+              et responsables d’infections (angine bactérienne, pneumonie, infection urinaire…).
+            </p>
+          </div>
+
+          <div class="course-card">
+            <h4>1.2. Qu’est-ce qu’un antibiotique ?</h4>
+            <p>
+              Un <span class="highlight">antibiotique</span> est une molécule qui
+              <strong>tue les bactéries</strong> ou <strong>empêche leur multiplication</strong>.
+              Il peut être produit par un micro‑organisme ou synthétisé par l’industrie.
+            </p>
+            <ul>
+              <li>Certains bloquent la synthèse de la paroi bactérienne.</li>
+              <li>D’autres perturbent la synthèse de l’ADN ou des protéines.</li>
+              <li>Ils sont totalement inefficaces contre les virus.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="course-section">
+          <h3>2. Mutations bactériennes et variation génétique</h3>
+
+          <div class="course-card">
+            <h4>2.1. Mutations spontanées</h4>
+            <p>
+              Lors de la réplication de l’ADN, il se produit des <span class="highlight">mutations spontanées</span> :
+              ce sont des modifications aléatoires de la séquence d’ADN.
+            </p>
+            <p>
+              Dans une population de bactéries, ces mutations créent une
+              <span class="highlight">variation génétique</span> : certaines bactéries mutantes possèdent de
+              nouvelles propriétés, par exemple la capacité de résister à un antibiotique.
+            </p>
+          </div>
+
+          <div class="course-card">
+            <h4>2.2. Transfert horizontal de gènes</h4>
+            <p>
+              Les bactéries peuvent aussi acquérir de nouveaux gènes par
+              <span class="highlight">transfert horizontal</span> : échange d’ADN entre individus d’une même
+              génération (par plasmides, virus bactériophages ou ADN libre).
+            </p>
+            <p>
+              Certains plasmides portent plusieurs gènes de résistance : une même bactérie devient alors
+              <span class="highlight">multirésistante</span>.
+            </p>
+          </div>
+        </section>
+
+        <section class="course-section">
+          <h3>3. Sélection des bactéries résistantes</h3>
+
+          <div class="course-card">
+            <h4>3.1. Principe de la sélection naturelle</h4>
+            <p>
+              Avant tout traitement, une population contient surtout des bactéries sensibles
+              à l’antibiotique et quelques bactéries résistantes issues de mutations rares.
+            </p>
+            <ol>
+              <li>On applique un antibiotique : la majorité des bactéries sensibles meurt.</li>
+              <li>Les bactéries résistantes survivent et se multiplient.</li>
+              <li>La proportion de formes résistantes augmente dans la population.</li>
+            </ol>
+            <p>
+              L’antibiotique ne crée pas la mutation : il sélectionne les mutants résistants déjà présents.
+            </p>
+          </div>
+
+          <div class="course-card">
+            <h4>3.2. Antibiorésistance et santé publique</h4>
+            <p>
+              On parle d’<span class="highlight">antibiorésistance</span> lorsqu’une bactérie n’est plus détruite
+              par les doses habituelles d’un antibiotique. Certaines souches hospitalières sont aujourd’hui
+              multirésistantes et difficiles à traiter.
+            </p>
+            <p>
+              L’utilisation massive d’antibiotiques en médecine humaine, en élevage et dans l’environnement
+              augmente la fréquence des formes résistantes.
+            </p>
+          </div>
+        </section>
+
+        <section class="course-section">
+          <h3>4. Antibiogramme et CMI</h3>
+
+          <div class="course-card">
+            <h4>4.1. Le principe de l’antibiogramme</h4>
+            <p>
+              Un <span class="highlight">antibiogramme</span> est un test de laboratoire qui évalue la
+              sensibilité d’une souche bactérienne à différents antibiotiques.
+            </p>
+            <ul>
+              <li>On ensemence une boîte de Pétri avec la bactérie étudiée.</li>
+              <li>On dépose des disques imbibés d’antibiotiques variés.</li>
+              <li>Après incubation, on observe des halos d’inhibition plus ou moins larges.</li>
+            </ul>
+            <p>
+              Un halo large signifie que la souche est sensible à l’antibiotique ; l’absence de halo montre une résistance.
+            </p>
+          </div>
+
+          <div class="course-card">
+            <h4>4.2. Notion de CMI</h4>
+            <p>
+              La <span class="highlight">CMI</span> (concentration minimale inhibitrice) est la plus faible
+              concentration d’antibiotique qui empêche la croissance visible d’une bactérie dans un milieu donné.
+            </p>
+          </div>
+        </section>
+
+        <section class="course-section">
+          <h3>5. Microbiote humain et bon usage</h3>
+
+          <div class="course-card">
+            <h4>5.1. Microbiote humain</h4>
+            <p>
+              Le <span class="highlight">microbiote</span> est l’ensemble des micro‑organismes vivant sur et dans
+              notre corps, notamment dans le tube digestif et sur la peau.
+            </p>
+            <p>
+              Il participe à la digestion, synthétise certaines vitamines et occupe la place pour empêcher
+              l’installation de bactéries pathogènes.
+            </p>
+          </div>
+
+          <div class="course-card">
+            <h4>5.2. Effets des antibiotiques sur le microbiote</h4>
+            <p>
+              Un traitement antibiotique détruit non seulement les bactéries pathogènes, mais aussi une partie du microbiote :
+              on parle de <span class="highlight">dysbiose</span>.
+            </p>
+            <p>
+              Il faut donc respecter le principe de bon usage des antibiotiques :
+            </p>
+            <ul>
+              <li>Pas d’antibiotique en cas d’infection virale.</li>
+              <li>Respecter la dose, la fréquence et la durée prescrites.</li>
+              <li>Ne pas interrompre trop tôt le traitement.</li>
+              <li>Ne jamais réutiliser un ancien antibiotique sans avis médical.</li>
+            </ul>
+          </div>
+        </section>
+      </article>
+    </section>
+
+    <section id="method-tab" class="tab-content">
+      <article class="course-main glass-card">
+        <h2>Méthodo & conseils pour réussir</h2>
+
+        <section class="course-section">
+          <h3>1. Ce qu’il faut savoir faire</h3>
+          <div class="course-card">
+            <ul>
+              <li>Définir antibiotique, bactérie, antibiorésistance, microbiote, mutation.</li>
+              <li>Expliquer comment un antibiotique sélectionne des bactéries résistantes.</li>
+              <li>Interpréter un antibiogramme simple.</li>
+              <li>Relier usage des antibiotiques et augmentation des résistances.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="course-section">
+          <h3>2. Comment travailler avec le site</h3>
+          <div class="course-card">
+            <ul>
+              <li>Lis d’abord le cours en entier sans prendre de notes.</li>
+              <li>Relis ensuite en surlignant les définitions importantes.</li>
+              <li>Fais le quiz, puis recommence quelques jours plus tard.</li>
+              <li>Corrige chaque erreur en relisant la partie du cours correspondante.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="course-section">
+          <h3>3. Lien avec le programme</h3>
+          <div class="course-card">
+            <ul>
+              <li>Exploiter des documents scientifiques.</li>
+              <li>Utiliser le raisonnement évolutif.</li>
+              <li>Relier connaissances scientifiques et santé publique.</li>
+            </ul>
+          </div>
+        </section>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Site pédagogique pour la Première spécialité SVT – Antibiotiques & résistance bactérienne.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
